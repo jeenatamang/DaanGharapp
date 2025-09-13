@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दानGhar - Donation</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+
+        function goBack() {
+            window.location.href = 'home.html';
+        }    
+        function pickImage() {
+            console.log('Opening gallery...');
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput) {
+                fileInput.removeAttribute('capture');
+                fileInput.click();
+            } else {
+                alert('File input not found!');
+            }
+        }        
+        function openCamera() {
+            console.log('Opening camera...');
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput) {
+                fileInput.setAttribute('capture', 'environment');
+                fileInput.click();
+                setTimeout(() => {
+                    fileInput.removeAttribute('capture');
+                }, 100);
+            } else {
+                alert('File input not found!');
+            }
+        }
+        
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                console.log('File selected:', file.name, file.type, file.size);
+                
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image file (JPEG, PNG, GIF, etc.)');
+                    event.target.value = '';
+                    return;
+                }
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Image size should be less than 5MB. Please choose a smaller image.');
+                    event.target.value = '';
+                    return;
+                }
+                
+                window.selectedImage = file;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImage = document.getElementById('previewImage');
+                    const imagePreview = document.getElementById('imagePreview');
+                    if (previewImage) previewImage.src = e.target.result;
+                    if (imagePreview) imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+                
+                updateSubmitButton();
+                
+                alert(`Image "${file.name}" selected successfully!`);
+            }
+        }
+        
+        function updateSubmitButton() {
+            const submitButton = document.getElementById('submitButton');
+            const typeSelect = document.getElementById('type');
+            const itemInput = document.getElementById('item');
+            const conditionInput = document.getElementById('condition');
+            
+            if (submitButton && typeSelect && itemInput && conditionInput) {
+                const isFormValid = typeSelect.value && 
+                                   itemInput.value.trim() && 
+                                   conditionInput.value.trim() && 
+                                   window.selectedImage;
+                
+                submitButton.disabled = !isFormValid;
+            }
+        }
+        
+        function removeImage() {
+            console.log('Removing image...');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            const fileInput = document.getElementById('fileInput');
+            
+            if (imagePreview) imagePreview.style.display = 'none';
+            if (previewImage) previewImage.src = '';
+            if (fileInput) fileInput.value = '';
+            
+            // Clear selected image
+            window.selectedImage = null;
+            
+            // Update submit button
+            updateSubmitButton();
+        }
+        
+        function handleSubmit() {
+            console.log('handleSubmit called');
+
+            const typeSelect = document.getElementById('type');
+            const itemInput = document.getElementById('item');
+            const conditionInput = document.getElementById('condition');
+            const notesInput = document.getElementById('notes');
+            
+            console.log('Form elements:', {
+                type: typeSelect?.value,
+                item: itemInput?.value,
+                condition: conditionInput?.value,
+                image: window.selectedImage
+            });
+            
+            // Validate form
+            if (!typeSelect.value || !itemInput.value.trim() || !conditionInput.value.trim() || !window.selectedImage) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+            
+            // Show loading state
+            const submitButton = document.getElementById('submitButton');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            
+            if (submitButton) submitButton.disabled = true;
+            if (submitText) submitText.style.display = 'none';
+            if (loadingSpinner) loadingSpinner.style.display = 'block';
+
+            setTimeout(() => {
+                if (window.firebaseHandleSubmit) {
+                    console.log('Calling Firebase handleSubmit');
+                    window.firebaseHandleSubmit();
+                } else {
+                    console.log('Firebase handleSubmit not available, using fallback');
+                    // Fallback: simulate submission
+                    setTimeout(() => {
+                        alert('Thank you! Your donation has been submitted successfully.');
+                        
+                        typeSelect.value = '';
+                        itemInput.value = '';
+                        conditionInput.value = '';
+                        if (notesInput) notesInput.value = '';
+                        removeImage();
+
+                        if (submitButton) submitButton.disabled = true;
+                        if (submitText) submitText.style.display = 'block';
+                        if (loadingSpinner) loadingSpinner.style.display = 'none';
+            
+                        setTimeout(() => {
+                            window.location.href = 'home.html';
+                        }, 1000);
+                        
+                    }, 2000);
+                }
+            }, 100);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header donationHeader">
+            <button class="backButton" onclick="goBack()">
+                <span class="backIcon">←</span>
+            </button>
+            <h1 class="title donationTitle">Donation</h1>
+            <div class="spacer"></div>
+        </div>
+
+        <p class="subheading">New donation</p>
+
+        <form id="donationForm" class="form donationForm">
+            <!-- Type Picker -->
+            <label class="label">Type*</label>
+            <div class="pickerContainer">
+                <select id="type" class="picker" required>
+                    <option value="">Select Type</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Toys">Toys</option>
+                    <option value="Electronic">Electronic</option>
+                    <option value="Household">Household</option>
+                </select>
+            </div>
+
+            <!-- Item -->
+            <label class="label">Item*</label>
+            <input 
+                type="text" 
+                id="item" 
+                class="input" 
+                placeholder="e.g. T-shirt"
+                required
+            />
+
+            <!-- Condition -->
+            <label class="label">Condition*</label>
+            <input 
+                type="text" 
+                id="condition" 
+                class="input" 
+                placeholder="e.g. Gently used"
+                required
+            />
+
+            <!-- Notes -->
+            <label class="label">Additional Notes</label>
+            <textarea 
+                id="notes" 
+                class="input textarea" 
+                placeholder="Anything else to mention?"
+                rows="3"
+            ></textarea>
+
+            <!-- Image Upload -->
+            <label class="label">Donation Image*</label>
+            <div class="imageRow">
+                <button type="button" class="imageButton" onclick="pickImage()">
+                    <span class="icon"></span>
+                    <span class="buttonText">Gallery</span>
+                </button>
+                <button type="button" class="imageButton" onclick="openCamera()">
+                    <span class="icon"></span>
+                    <span class="buttonText">Camera</span>
+                </button>
+            </div>
+            
+            <!-- Image Preview -->
+            <div id="imagePreview" class="imagePreview" style="display: none;">
+                <img id="previewImage" class="preview" alt="Preview">
+                <button type="button" class="removeImage" onclick="removeImage()">×</button>
+            </div>
+
+            <!-- Hidden file input -->
+            <input 
+                type="file" 
+                id="fileInput" 
+                accept="image/*" 
+                style="display: none;"
+                onchange="handleFileSelect(event)"
+            />
+        </form>
+
+        <!-- Submit Button -->
+        <button 
+            id="submitButton" 
+            class="submitButton" 
+            onclick="handleSubmit()"
+            disabled
+        >
+            <span id="submitText">Donate</span>
+            <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+        </button>
+
+        <!-- Footer -->
+        <div class="footer">दानGhar</div>
+
+        <!-- Navigation Bar -->
+        <nav class="bottomNav">
+            <div class="navItem" onclick="navigateToHome()">
+                <div class="navIcon"></div>
+                <span>Home</span>
+            </div>
+            <div class="navItem active">
+                <div class="navIcon"></div>
+                <span>Donate</span>
+            </div>
+            <div class="navItem" onclick="navigateToAbout()">
+                <div class="navIcon">ℹ</div>
+                <span>About</span>
+            </div>
+            <div class="navItem" onclick="logout()">
+                <div class="navIcon"></div>
+                <span>Logout</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="js/firebase-config.js"></script>
+    
+    <!-- App Script -->
+    <script src="js/donation.js"></script>
+</body>
+</html> 

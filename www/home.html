@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दानGhar - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+       
+
+        .categories .catItem span {
+            font-size: 1.3rem; /* Increase font size */
+            font-weight: bold;
+        }
+
+        .navIcon i {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .bottomNav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: #f2f2f2;
+            border-top: 1px solid #ccc;
+        }
+
+        .navItem {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .navItem.active span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+     
+        <div class="header">
+            <img src="images/user-profile-icon-free-vector.png" alt="User Avatar" class="avatar">
+            <div class="greeting">
+                Hello,<br>
+                <span class="name" id="userName">User</span>
+            </div>
+        </div>
+
+      
+        <img src="images/heaart.jpg" alt="Donation Banner" class="banner">
+
+       
+        <button class="donateButton" onclick="navigateToDonation()">
+            <span class="donateText">Donate an Item</span>
+        </button>
+
+       
+        <h2 class="sectionTitle">Categories</h2>
+        <div class="categories">
+            <div class="catItem">
+                <div class="catIcon"></div>
+                <span>Clothing</span>
+            </div>
+            <div class="catItem">
+                <div class="catIcon"></div>
+                <span>Toys</span>
+            </div>
+            <div class="catItem">
+                <div class="catIcon"></div>
+                <span>Electronics</span>
+            </div>
+            <div class="catItem">
+                <div class="catIcon"></div>
+                <span>Households</span>
+            </div>
+        </div>
+
+       
+        <h2 class="sectionTitle">About Us</h2>
+        <div class="aboutCard">
+            <img src="images/aboutus.jpg" alt="About Us" class="aboutImage">
+            <div class="aboutTextContainer">
+                <div class="aboutHeading">
+                    <span class="daanGhar">दानGhar</span> - 
+                    <span class="tagline">"Because Sharing Changes Life."</span>
+                </div>
+                <p class="aboutParagraph">
+                    दानGhar is a simple and meaningful donation app made for people who want
+                    to make a difference. It connects kindhearted donors with communities in
+                    need by helping them give away clothes, household items and... 
+                    <a href="about.html" class="seeMore">see more</a>
+                </p>
+            </div>
+        </div>
+
+
+        <h2 class="sectionTitle">Tips & Suggestions</h2>
+        <div class="tipBox">
+            <p class="tipText" id="tipText">Loading tips...</p>
+        </div>
+
+      
+        <div class="footer">दानGhar</div>
+
+        <nav class="bottomNav">
+            <div class="navItem active">
+                <div class="navIcon"><i class="fas fa-home"></i></div>
+                <span>Home</span>
+            </div>
+            <div class="navItem" onclick="navigateToDonation()">
+                <div class="navIcon"><i class="fas fa-gift"></i></div>
+                <span>Donate</span>
+            </div>
+            <div class="navItem" onclick="navigateToAbout()">
+                <div class="navIcon"><i class="fas fa-info-circle"></i></div>
+                <span>About</span>
+            </div>
+            <div class="navItem" onclick="logout()">
+                <div class="navIcon"><i class="fas fa-sign-out-alt"></i></div>
+                <span>Logout</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    
+    <script src="js/home.js"></script>
+</body>
+</html>

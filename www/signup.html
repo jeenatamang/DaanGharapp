@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दानGhar - Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo">दानGhar</h1>
+        <h2 class="heading">Create your Account</h2>
+
+        <form id="signupForm">
+            <input
+                type="email"
+                id="email"
+                class="input"
+                placeholder="Email"
+                required
+            />
+
+            <input
+                type="password"
+                id="password"
+                class="input"
+                placeholder="Password"
+                required
+            />
+
+            <input
+                type="password"
+                id="confirmPassword"
+                class="input"
+                placeholder="Confirm Password"
+                required
+            />
+
+            <button type="submit" id="signupButton" class="button">
+                <span id="buttonText">Sign Up</span>
+                <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+            </button>
+        </form>
+
+        <p class="loginText">
+            Already have an account? 
+            <a href="index.html" class="loginLink">Sign in</a>
+        </p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+   
+    <script src="js/firebase-config.js"></script>
+    <script src="signup.js"></script>
+</body>
+</html> 

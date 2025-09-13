@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दानGhar - About Us</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header aboutHeader">
+            <button class="backButton" onclick="goBack()">
+                <span class="backIcon">←</span>
+            </button>
+            <h1 class="headerText">About Us</h1>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="content aboutContent">
+            <img src="images/aboutus.jpg" alt="About Us" class="image aboutImage">
+            
+            <h2 class="title">दानGhar -</h2>
+            <p class="subtitle">"Because Sharing Changes Life."</p>
+
+            <p class="paragraph">
+                दानGhar is a simple and meaningful donation app made for people who want to make a difference. It connects kind-hearted donors with people and communities in need by helping them give away clothes, household items, and other second-hand goods that still have life in them.
+            </p>
+            
+            <p class="paragraph">
+                Many families across Nepal struggle to meet basic needs especially after natural disasters, during the winter or in low income areas. On the other hand, many of us have good items we no longer use.
+            </p>
+            
+            <p class="paragraph">
+                With दानGhar, you can donate these items quickly and easily, knowing they'll reach trusted local NGOs and volunteers who make sure they go to the right hands.
+            </p>
+
+            <div class="partnerSection">
+                <h3 class="partnerHeading">Partner NGOs</h3>
+                <div class="partnerLogos">
+                    <div class="partnerItem">
+                        <img src="images/maitinepal.jpg" alt="Maiti Nepal" class="partnerImage">
+                        <span>Maiti Nepal</span>
+                    </div>
+                    <div class="partnerItem">
+                        <img src="images/childreach.jpg" alt="Child Reach Nepal" class="partnerImage">
+                        <span>Child Reach Nepal</span>
+                    </div>
+                    <div class="partnerItem">
+                        <img src="images/amakomaya.jpg" alt="amakomaya" class="partnerImage">
+                        <span>amakomaya</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">दानGhar</div>
+
+        <!-- Navigation Bar -->
+        <nav class="bottomNav">
+            <div class="navItem" onclick="navigateToHome()">
+                <div class="navIcon"></div>
+                <span>Home</span>
+            </div>
+            <div class="navItem" onclick="navigateToDonation()">
+                <div class="navIcon"></div>
+                <span>Donate</span>
+            </div>
+            <div class="navItem active">
+                <div class="navIcon"></div>
+                <span>About</span>
+            </div>
+            <div class="navItem" onclick="logout()">
+                <div class="navIcon"></div>
+                <span>Logout</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    
+
+    <script src="js/firebase-config.js"></script>
+    
+    <script src="js/about.js"></script>
+</body>
+</html> 
